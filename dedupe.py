@@ -5,11 +5,16 @@ Matches by normalized address and by shapeyourcity URL.
 import os, re, shutil, tempfile
 from pyxlsb import open_workbook
 
-# Path to the ground-truth Broadway Plan tracker .xlsb. Override with the BROADWAY_TRACKER env var
-# (the default below is this author's local path; set your own before running).
+# Path to the ground-truth Broadway Plan tracker .xlsb. Resolution order:
+#   1. BROADWAY_TRACKER env var, if set
+#   2. the author's local master, if present (so the author's own runs use their live tracker)
+#   3. the copy bundled in this repo (so a fresh clone works with zero config)
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_AUTHOR_TRACKER = r"C:\Users\Ahmed.Khan\OneDrive - Townline Homes Inc\Desktop\zach dev\Broadway Plan Tracker.xlsb"
+_BUNDLED_TRACKER = os.path.join(_HERE, 'Broadway Plan Tracker.xlsb')
 TRACKER = os.environ.get(
     'BROADWAY_TRACKER',
-    r"C:\Users\Ahmed.Khan\OneDrive - Townline Homes Inc\Desktop\zach dev\Broadway Plan Tracker.xlsb")
+    _AUTHOR_TRACKER if os.path.exists(_AUTHOR_TRACKER) else _BUNDLED_TRACKER)
 
 _ABBR = {'east': 'e', 'west': 'w', 'north': 'n', 'south': 's',
          'avenue': 'ave', 'av': 'ave', 'street': 'st', 'boulevard': 'blvd',

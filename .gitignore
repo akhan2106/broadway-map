@@ -12,6 +12,8 @@ publish_map.ps1
 
 # private data: provide your own (never commit)
 *.xlsb
+# ...except the bundled ground-truth tracker, so a fresh clone can run the full refresh:
+!Broadway Plan Tracker.xlsb
 Broadway_Claude_*.xlsx
 # ...except the current working sheet — bundled so a fresh clone can render the map:
 !Broadway_Claude_2026-06-08.xlsx

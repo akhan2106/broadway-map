@@ -30,18 +30,17 @@ python make_map.py            # reads the bundled sheet -> writes index.html (th
 Open `index.html` in a browser. It needs only an internet connection (map tiles + the City's coordinate
 feed) — **no `.xlsb` and no Chrome required**. The same map is published via GitHub Pages (see Map hosting).
 
-## What you provide (only to *refresh* the data)
+## Refreshing the data
 
-The map above works out of the box. To **refresh** — pull new applications, download booklets, and apply
-date / Council-outcome changes — you additionally need:
+Both data files the refresh reads are **bundled** (snapshots as of this commit):
 
-1. **A ground-truth tracker** `Broadway Plan Tracker.xlsb` — the 68-column master sheet (sheet name `Data`)
-   the pipeline reads (never writes) to know which applications are already tracked. Point at it with the
-   `BROADWAY_TRACKER` environment variable. **Not committed — provide your own.**
-2. **Google Chrome** — the City's booklet host is behind Cloudflare, which only a real headful Chrome gets past.
+- `Broadway Plan Tracker.xlsb` — the 68-column ground-truth master (sheet `Data`) the pipeline reads (never
+  writes) to know which applications are already tracked.
+- `Broadway_Claude_2026-06-08.xlsx` — the working sheet the refresh appends to and the map is built from; new
+  date / Council-outcome changes are written into it in place.
 
-The bundled `Broadway_Claude_2026-06-08.xlsx` **is** the working sheet the refresh appends to and the map is
-built from (a snapshot as of this commit); new date/Council changes are written into it in place.
+So a fresh clone can run the **full refresh** with only the environment set up (below) — **Google Chrome** and
+an internet connection. Optionally set `BROADWAY_TRACKER` to point at your own `.xlsb` instead of the bundled one.
 
 ---
 
@@ -51,10 +50,10 @@ built from (a snapshot as of this commit); new date/Council changes are written 
 python -m venv .venv && . .venv/Scripts/activate      # (Git Bash on Windows; use bin/activate on macOS/Linux)
 pip install -r requirements.txt
 playwright install chrome                              # real Chrome — Cloudflare-protected booklet downloads
-export BROADWAY_TRACKER="/path/to/Broadway Plan Tracker.xlsb"
+# optional: export BROADWAY_TRACKER="/path/to/your/Broadway Plan Tracker.xlsb"   (else the bundled copy is used)
 ```
 
-Requirements: **Python 3.11+**, plus (refresh only) **Google Chrome** and the tracker `.xlsb`.
+Requirements: **Python 3.11+**, plus (refresh only) **Google Chrome** and an internet connection.
 
 ---
 
