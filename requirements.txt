@@ -1,0 +1,11 @@
+# Broadway Plan tracker pipeline — Python dependencies (Python 3.11+)
+openpyxl        # read/write the .xlsx working sheet (tables, conditional formatting, hyperlinks)
+pyxlsb          # read the .xlsb ground-truth tracker (read-only)
+pandas          # tabular helpers
+shapely         # point-in-polygon test against the Broadway Plan boundary
+pymupdf         # (imported as fitz) PDF page selection, slicing, rendering
+pypdf           # PDF fallback utilities
+playwright      # headful Chrome to fetch Cloudflare-protected booklets (needs: playwright install chrome)
+patchright      # stealth Playwright variant used with channel="chrome"
+# anthropic     # OPTIONAL — only for extract_stats.py (the API extraction backend); not needed for the
+#                 default workflow, which extracts booklet stats in an interactive Claude Code session.

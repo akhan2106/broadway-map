@@ -1,0 +1,41 @@
+# caches & large binaries (regenerated on demand)
+booklets_cache/
+slices/
+extracted*/
+_raw_backup/
+__pycache__/
+*.pyc
+
+# internal planning docs & personal helper scripts (not needed to run)
+docs/
+publish_map.ps1
+
+# private data: provide your own (never commit)
+*.xlsb
+Broadway_Claude_*.xlsx
+Broadway_New_Apps_*.xlsx
+*_BACKUP.xlsx
+*_BEFORE_*.xlsx
+
+# stray artifacts
+*.pdf
+*.log
+
+# generated outputs & run state (rebuilt every run)
+Broadway_Map.html
+CLAUDE_CODE_INSTRUCTIONS.md
+map_coords_override.json
+workorder.json
+prep_pending.json
+prep_manifest.json
+prep_slugs.txt
+prep_state.json
+state.json
+manifest.json
+phase_b_manifest.json
+phase_b_slugs.txt
+tracker_reference.csv
+comparison_result.json
+download_log.json
+flag_for_manual.json
+_trk_coords.json
