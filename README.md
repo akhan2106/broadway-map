@@ -101,9 +101,12 @@ pages), but any method that fills the row per the skill works.
 ### 4. Update the map
 
 ```bash
-python make_map.py                                    # writes index.html at the repo root
-git add index.html && git commit -m "update map" && git push
+bash publish.sh                                       # one step: refresh bundled snapshots + map, then push
 ```
+
+`publish.sh` re-snapshots the tracker `.xlsb`, regenerates `index.html`, and commits + pushes — so the shared
+repo and the live GitHub Pages map are current in one command. (Or do it by hand: `python make_map.py` then
+`git add -A && git commit -m "update" && git push`.)
 
 `make_map.py` builds a self-contained Leaflet map from the working sheet — markers coloured by approval
 status, a search box, per-app popups with a link to the rezoning page, and a toggleable city-zoning overlay.
@@ -143,6 +146,7 @@ branch. Enable it once (repo Settings → Pages → deploy from `main`, `/root`)
 | `refresh_existing.py` | seed / refresh the working sheet from the `.xlsb` |
 | `write_tracker.py` | tracker column order + the Stall formula |
 | `make_map.py` / `map_template.html` | build the interactive Leaflet map |
+| `publish.sh` | one-command: refresh bundled snapshots + map, commit + push to GitHub Pages |
 | `broadway_extraction_skill.md` | the extraction spec (field-by-field rules) |
 | `CLAUDE.md` | in-depth architecture / conventions doc |
 | `*.geojson` | Broadway Plan boundary + city parcels/zoning for the map |
@@ -155,5 +159,8 @@ an older fully-automated pathway kept for reference; the `run_prep.sh` flow abov
 - **Cloudflare:** booklet hosts (`rezoning.vancouver.ca`, `council.vancouver.ca`) block plain HTTP; downloads
   use real headful Chrome (`playwright install chrome`). Council PDFs also need a `Referer` header (handled).
 - **Extraction is not fully automatic** — a new booklet's stats are read by a person/agent (see step 3).
-- **Data is local.** The `.xlsb`, the working sheet, `booklets_cache/`, and `slices/` are git-ignored.
+- **What's committed vs not.** The current tracker `.xlsb`, the working sheet, the coord cache, and the map
+  `index.html` are **bundled** (snapshots as of each commit) so a clone works. The heavy caches
+  (`booklets_cache/`, `slices/`), all `_BACKUP`/`_BEFORE_` sheet backups, and per-run state are git-ignored.
+  Re-publish current snapshots any time with `bash publish.sh`.
 - Built and used on Windows with Git Bash; paths and the Chrome channel assume that but aren't Windows-only.
