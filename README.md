@@ -17,45 +17,59 @@ spreadsheet.
 
 ---
 
-## What you provide (not in this repo)
+## Quick start — render the map (works right after cloning)
 
-This repo is the **code**. Your data stays local and is git-ignored:
+The current working sheet (`Broadway_Claude_2026-06-08.xlsx`) is **bundled** in this repo, so you can build
+the map with no extra data:
 
-1. **A ground-truth tracker** `Broadway Plan Tracker.xlsb` — the 68-column master sheet (sheet name `Data`).
-   The pipeline reads it (never writes it) to know which applications are already tracked. Point at it with
-   the `BROADWAY_TRACKER` environment variable.
-2. **A working sheet** `Broadway_Claude_<date>.xlsx` — the reviewable output the pipeline appends to and the
-   map is built from. Seed it once with `refresh_existing.py` (below).
+```bash
+pip install -r requirements.txt
+python make_map.py            # reads the bundled sheet -> writes index.html (the map)
+```
 
-Neither file is committed; provide your own.
+Open `index.html` in a browser. It needs only an internet connection (map tiles + the City's coordinate
+feed) — **no `.xlsb` and no Chrome required**. The same map is published via GitHub Pages (see Map hosting).
+
+## What you provide (only to *refresh* the data)
+
+The map above works out of the box. To **refresh** — pull new applications, download booklets, and apply
+date / Council-outcome changes — you additionally need:
+
+1. **A ground-truth tracker** `Broadway Plan Tracker.xlsb` — the 68-column master sheet (sheet name `Data`)
+   the pipeline reads (never writes) to know which applications are already tracked. Point at it with the
+   `BROADWAY_TRACKER` environment variable. **Not committed — provide your own.**
+2. **Google Chrome** — the City's booklet host is behind Cloudflare, which only a real headful Chrome gets past.
+
+The bundled `Broadway_Claude_2026-06-08.xlsx` **is** the working sheet the refresh appends to and the map is
+built from (a snapshot as of this commit); new date/Council changes are written into it in place.
 
 ---
 
-## Setup
+## Setup (for refreshing)
 
 ```bash
 python -m venv .venv && . .venv/Scripts/activate      # (Git Bash on Windows; use bin/activate on macOS/Linux)
 pip install -r requirements.txt
-playwright install chrome                              # real Chrome — needed to fetch Cloudflare-protected booklets
+playwright install chrome                              # real Chrome — Cloudflare-protected booklet downloads
 export BROADWAY_TRACKER="/path/to/Broadway Plan Tracker.xlsb"
 ```
 
-Requirements: **Python 3.11+**, **Google Chrome** (the City's booklet host is behind Cloudflare, which only a
-real headful Chrome gets past), and the tracker `.xlsb`.
+Requirements: **Python 3.11+**, plus (refresh only) **Google Chrome** and the tracker `.xlsb`.
 
 ---
 
 ## Usage
 
-### 1. Seed the working sheet (first time only)
+### 1. Working sheet — already bundled
+
+The working sheet `Broadway_Claude_2026-06-08.xlsx` is included, so **skip this step**. Only if you're starting
+a brand-new tracker from your own `.xlsb` do you seed one:
 
 ```bash
-python refresh_existing.py
+python refresh_existing.py            # writes a fresh Broadway_Claude_<today>.xlsx from your .xlsb
 ```
 
-Re-scrapes every existing tracker row's page, fills missing milestone dates, and writes
-`Broadway_Claude_<today>.xlsx` (Stall formula, hyperlinks, column widths). This is your working sheet. **Do
-not re-run it later** — it rebuilds from the `.xlsb` and would discard rows you've since added.
+**Never re-run this against an in-use sheet** — it rebuilds from the `.xlsb` and would discard rows added since.
 
 ### 2. Refresh (run this any time)
 
